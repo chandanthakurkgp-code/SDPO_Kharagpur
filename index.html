@@ -1,0 +1,187 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>कॉन्टैक्ट लिस्ट</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f4f4f9; margin:0; padding:0; }
+    header { background:#007bff; color:#fff; text-align:center; padding:20px 10px; }
+    header h1 { font-size:32px; margin:0; font-weight:bold; }
+    header h2 { font-size:26px; margin:10px 0 0 0; font-weight:bold; }
+    header h3 { font-size:20px; margin:6px 0 0 0; font-weight:bold; }
+
+    /* Password Box */
+    #lock-screen {
+      display:flex; flex-direction:column; justify-content:center; align-items:center;
+      height:100vh; background:#075e54; color:white;
+    }
+    #lock-screen h2 { margin-bottom:20px; }
+    #password { padding:10px; font-size:16px; border-radius:8px; border:none; width:220px; }
+    #unlock { margin-top:12px; padding:10px 20px; font-size:16px; border:none;
+      border-radius:8px; background:#25d366; color:white; cursor:pointer;
+    }
+    #unlock:active{ background:#128c7e; }
+
+    /* Hide Main App */
+    #app { display:none; }
+
+    /* WhatsApp Group Section */
+    .groups { padding:20px; background:#e9f5ee; }
+    .groups h2 { margin:0 0 15px 0; text-align:center; font-size:22px; color:#075e54; }
+
+    .group-link {
+      display:flex; align-items:center; gap:12px;
+      margin:10px 0; padding:12px 15px; 
+      background:#25d366; color:#fff; 
+      border-radius:12px; font-weight:bold; 
+      text-decoration:none; font-size:16px;
+      box-shadow:0 3px 6px rgba(0,0,0,0.2);
+      transition:0.2s ease-in-out;
+    }
+    .group-link:hover { background:#20bd5a; transform:scale(1.02); }
+    .group-link:active { background:#128c7e; }
+
+    .wa-icon {
+      background:#fff; color:#25d366; 
+      border-radius:50%; width:30px; height:30px; 
+      display:flex; align-items:center; justify-content:center;
+      font-size:18px; font-weight:bold;
+    }
+
+    /* Search */
+    .search { margin:15px; }
+    .search input{ width:100%; padding:10px; font-size:16px; border-radius:8px; border:2px solid #999; }
+    
+    /* Contact Cards */
+    .list { padding:15px; display:flex; flex-direction:column; gap:15px; }
+    
+    .card{ 
+      display:block; background:#fff; 
+      padding:15px; border-radius:12px; 
+      box-shadow:0 4px 8px rgba(0,0,0,0.15);
+      text-decoration:none; color:#000; 
+    }
+    .card:active{ background:#d4f8d4; transform:scale(0.98); }
+    
+    .name{ font-weight:bold; font-size:16px; margin-bottom:6px; }
+    .num{ font-size:14px; color:#111; margin-bottom:10px; }
+    
+    .btn-box{ display:flex; gap:10px; }
+    .call-btn, .wa-btn{ 
+      display:inline-block; padding:6px 12px; font-size:14px; 
+      border-radius:12px; text-align:center; text-decoration:none; color:#fff;
+    }
+    .call-btn{ background:#28a745; }
+    .call-btn:active{ background:#1e7e34; }
+    .wa-btn{ background:#25d366; }
+    .wa-btn:active{ background:#128c7e; }
+  </style>
+</head>
+<body>
+
+  <!-- Lock Screen -->
+  <div id="lock-screen">
+    <h2>🔒 Enter Password</h2>
+    <input type="password" id="password" placeholder="Password" />
+    <button id="unlock">Unlock</button>
+    <p id="msg" style="color:yellow; margin-top:10px;"></p>
+  </div>
+
+  <!-- Main App -->
+  <div id="app">
+    <header>
+      <h1>SDPO Kharagpur Zone</h1>
+      <h2>Paschim Medinipur</h2>
+      <h3>All Officers’ Contact Details</h3>
+    </header>
+
+    <!-- WhatsApp Groups Section -->
+    <div class="groups">
+      <h2>📢 WhatsApp Groups</h2>
+      <a href="https://chat.whatsapp.com/HxKVgvuffUX2QjjOSc0rLq?mode=ems_wa_c" target="_blank" class="group-link">
+        <div class="wa-icon">💬</div> Kharagpur Town PS
+      </a>
+      <a href="https://chat.whatsapp.com/HxKVgvuffUX2QjjOSc0rLq?mode=ems_wa_c" target="_blank" class="group-link">
+        <div class="wa-icon">💬</div> Kharagpur Local PS
+      <a href="https://chat.whatsapp.com/HxKVgvuffUX2QjjOSc0rLq?mode=ems_wa_c" target="_blank" class="group-link">
+        <div class="wa-icon">💬</div> Narayangarh PS
+      </a>
+
+      </a>
+    </div>
+
+    <div class="search">
+      <input id="search" type="text" placeholder="Search by name or number..." />
+    </div>
+
+    <div id="list" class="list"></div>
+  </div>
+
+  <script>
+    // Password set करें (आप बदल सकते हो)
+    const correctPassword = "12345";  
+
+    document.getElementById("unlock").addEventListener("click", ()=>{
+      const input = document.getElementById("password").value;
+      if(input === correctPassword){
+        document.getElementById("lock-screen").style.display="none";
+        document.getElementById("app").style.display="block";
+      } else {
+        document.getElementById("msg").innerText="❌ Wrong Password!";
+      }
+    });
+
+    const contacts = [
+      { name: "1. I/C Rajib Kumar Pal (KGPT)", phone: "9147888620" },
+      { name: "2. SI Purushottam Pandey (KGPT)", phone: "8101909933" },
+      { name: "3. SI Shuman Mallick (KGPT)", phone: "9830956654" },
+      { name: "4. SI Apurba Koley (KGPT)", phone: "9679487171" },
+      { name: "5. SI Dinobandhu Bera (KGPT)", phone: "9800680037" },
+      { name: "6. SI Tapan Kumar Maity (KGPT)", phone: "7583914590" },
+      { name: "7. SI Arun Gope (KGPT)", phone: "7364822281" },
+      { name: "8. SI Jahangir Alam (KGPT)", phone: "9775566686" },
+      { name: "9. SI Malay Roy (KGPT)", phone: "7797868884" },
+      { name: "10. SI Suvashis Mukherjee (KGPT)", phone: "8918070518" },
+      { name: "11. SI Narendra Kumar Singha (KGPT)", phone: "9883300361" },
+      { name: "12. SI Monoj Kumar Singh (KGPT)", phone: "9734580027" },
+      { name: "13. SI Bablu Dolai (KGPT)", phone: "9474060747" },
+      { name: "14. SI Sanjay Das (KGPT)", phone: "9732116970" },
+      { name: "15. SI Saroj Bag (KGPT)", phone: "9830833774" },
+      { name: "16. SI Sujit Ghosh (KGPT)", phone: "7001738537" },
+      { name: "17. SI Samir Sardar (KGPT)", phone: "9932872450" },
+      { name: "18. SI Tapas Mahanty (KGPT)", phone: "7001711926" },
+      { name: "19. PSI Sourav Sarkar (KGPT)", phone: "8910301665" },
+      { name: "20. ASI Sanjit Singh (KGPT)", phone: "7478967440" },
+      { name: "21. ASI Santanu Khanra (KGPT)", phone: "8637820023" },
+      { name: "22. ASI Basudeb Singha (KGPT)", phone: "8967185387" },
+      { name: "23. ASI Puspen Barman (KGPT)", phone: "9475944648" },
+      { name: "24. ASI Ramamrita Sinha Mahapatra (KGPT)", phone: "8001281122" },
+    ];
+
+    function render(list){
+      const container = document.getElementById("list");
+      container.innerHTML = list.map(c => `
+        <div class="card">
+          <div class="name">${c.name}</div>
+          <div class="num">📞 ${c.phone}</div>
+          <div class="btn-box">
+            <a href="tel:${c.phone}" class="call-btn">📞 Call</a>
+            <a href="https://wa.me/91${c.phone}" target="_blank" class="wa-btn">💬 WhatsApp</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    render(contacts);
+
+    document.getElementById("search").addEventListener("input", e=>{
+      const q = e.target.value.toLowerCase();
+      const f = contacts.filter(c =>
+        c.name.toLowerCase().includes(q) || c.phone.includes(q)
+      );
+      render(f);
+    });
+  </script>
+</body>
+</html>
