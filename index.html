@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
   <meta charset="utf-8" />
@@ -7,9 +7,9 @@
   <style>
     body { font-family: Arial, sans-serif; background:#f4f4f9; margin:0; padding:0; }
     header { background:#007bff; color:#fff; text-align:center; padding:20px 10px; }
-    header h1 { font-size:32px; margin:0; font-weight:bold; }
-    header h2 { font-size:26px; margin:10px 0 0 0; font-weight:bold; }
-    header h3 { font-size:20px; margin:6px 0 0 0; font-weight:bold; }
+    header h1 { font-size:35px; margin:0; font-weight:bold; }
+    header h2 { font-size:32px; margin:10px 0 0 0; font-weight:bold; }
+    header h3 { font-size:27px; margin:6px 0 0 0; font-weight:bold; }
 
     /* Password Box */
     #lock-screen {
@@ -64,12 +64,11 @@
     }
     .card:active{ background:#d4f8d4; transform:scale(0.98); }
     
-    .name{ font-weight:bold; font-size:16px; margin-bottom:6px; }
-    .num{ font-size:14px; color:#111; margin-bottom:10px; }
-    
-    .btn-box{ display:flex; gap:10px; }
+    .name{ font-weight:bold; font-size:22px; margin-bottom:6px; }
+    .num{ font-size:18px; color:#111; margin-bottom:10px; }
+       .btn-box{ display:flex; gap:30px; }
     .call-btn, .wa-btn{ 
-      display:inline-block; padding:6px 12px; font-size:14px; 
+      display:inline-block; padding:8px 16px; font-size:15px; 
       border-radius:12px; text-align:center; text-decoration:none; color:#fff;
     }
     .call-btn{ background:#28a745; }
@@ -100,13 +99,25 @@
     <div class="groups">
       <h2>📢 WhatsApp Groups</h2>
       <a href="https://chat.whatsapp.com/HxKVgvuffUX2QjjOSc0rLq?mode=ems_wa_c" target="_blank" class="group-link">
-        <div class="wa-icon">💬</div> Kharagpur Town PS
-      </a>
+        <div class="wa-icon">💬</div>
+  <div class="group-text">
+    <span style="font-weight:bold; font-size:26px;">Kharagpur Town PS</span><br>
+    <span style="font-weight:bold; font-size:22px;" >……….(24 Officers)……….</span>
+  </div>
+</a>
       <a href="https://chat.whatsapp.com/HxKVgvuffUX2QjjOSc0rLq?mode=ems_wa_c" target="_blank" class="group-link">
-        <div class="wa-icon">💬</div> Kharagpur Local PS
+        <div class="wa-icon">💬</div>
+  <div class="group-text">
+    <span style="font-weight:bold; font-size:26px;">Kharagpur Local PS</span><br>
+    <span style="font-weight:bold; font-size:22px;">……….(19 Officers)……….</span>
+  </div>
       <a href="https://chat.whatsapp.com/HxKVgvuffUX2QjjOSc0rLq?mode=ems_wa_c" target="_blank" class="group-link">
-        <div class="wa-icon">💬</div> Narayangarh PS
-      </a>
+        <div class="wa-icon">💬</div>
+  <div class="group-text">
+    <span style="font-weight:bold; font-size:26px;"> Narayangarh PS </span><br>
+    <span style="font-weight:bold; font-size:22px;">…...(14 Officers)…...</span>
+  </div>
+</a>
 
       </a>
     </div>
@@ -133,30 +144,63 @@
     });
 
     const contacts = [
-      { name: "1. I/C Rajib Kumar Pal (KGPT)", phone: "9147888620" },
-      { name: "2. SI Purushottam Pandey (KGPT)", phone: "8101909933" },
-      { name: "3. SI Shuman Mallick (KGPT)", phone: "9830956654" },
-      { name: "4. SI Apurba Koley (KGPT)", phone: "9679487171" },
-      { name: "5. SI Dinobandhu Bera (KGPT)", phone: "9800680037" },
-      { name: "6. SI Tapan Kumar Maity (KGPT)", phone: "7583914590" },
-      { name: "7. SI Arun Gope (KGPT)", phone: "7364822281" },
-      { name: "8. SI Jahangir Alam (KGPT)", phone: "9775566686" },
-      { name: "9. SI Malay Roy (KGPT)", phone: "7797868884" },
-      { name: "10. SI Suvashis Mukherjee (KGPT)", phone: "8918070518" },
-      { name: "11. SI Narendra Kumar Singha (KGPT)", phone: "9883300361" },
-      { name: "12. SI Monoj Kumar Singh (KGPT)", phone: "9734580027" },
-      { name: "13. SI Bablu Dolai (KGPT)", phone: "9474060747" },
-      { name: "14. SI Sanjay Das (KGPT)", phone: "9732116970" },
-      { name: "15. SI Saroj Bag (KGPT)", phone: "9830833774" },
-      { name: "16. SI Sujit Ghosh (KGPT)", phone: "7001738537" },
-      { name: "17. SI Samir Sardar (KGPT)", phone: "9932872450" },
-      { name: "18. SI Tapas Mahanty (KGPT)", phone: "7001711926" },
-      { name: "19. PSI Sourav Sarkar (KGPT)", phone: "8910301665" },
-      { name: "20. ASI Sanjit Singh (KGPT)", phone: "7478967440" },
-      { name: "21. ASI Santanu Khanra (KGPT)", phone: "8637820023" },
-      { name: "22. ASI Basudeb Singha (KGPT)", phone: "8967185387" },
-      { name: "23. ASI Puspen Barman (KGPT)", phone: "9475944648" },
-      { name: "24. ASI Ramamrita Sinha Mahapatra (KGPT)", phone: "8001281122" },
+      { name: "1. Insp. Shri Rajib Kumar Pal (KGPT) (B+)", phone: "9147888620" },
+      { name: "2. SI Purushottam Pandey (KGPT) (A+)", phone: "8101909933" },
+      { name: "3. SI Shuman Mallick (KGPT) (B)", phone: "9830956654" },
+      { name: "4. SI Tapan Kumar Maity (KGPT) (O+)", phone: "7583914590" },
+      { name: "5. SI Dinobandhu Bera (KGPT) (AB+)", phone: "9800680037" },
+      { name: "6. SI Apurba Koley (KGPT) (B+)", phone: "9679487171" },
+      { name: "7. SI Tapas Mahanty (KGPT) (O+)", phone: "7001711926" },
+      { name: "8. SI Jahangir Alam (KGPT) (O+)", phone: "9775566686" },
+      { name: "9. SI Arun Gope (KGPT) (O+)", phone: "7364822281" },
+      { name: "10. SI Malay Roy (KGPT) (O+)", phone: "7797868884" },
+      { name: "11. SI Sujit Ghosh (KGPT) ()", phone: "7001738537" },
+      { name: "12. SI Suvashis Mukherjee (KGPT) (O+)", phone: "8918070518" },
+      { name: "13. SI Narendra Kumar Singha (KGPT) (B+)", phone: "9883300361" },
+      { name: "14. SI Manoj Kumar Singh (KGPT) (B+)", phone: "9734580027" },
+      { name: "15. SI Bablu Dolai (KGPT) (AB+)", phone: "9474060747" },
+      { name: "16. SI Sanjay Das (KGPT) ()", phone: "9732116970" },
+      { name: "17. SI Saroj Bag (KGPT) (O+)", phone: "9830833774" },
+      { name: "18. SI Samir Sardar (KGPT) (B+)", phone: "9932872450" },
+      { name: "19. PSI Sourav Sarkar (KGPT) ()", phone: "8910301665" },
+      { name: "20. ASI Basudeb Singha (KGPT) (B+)", phone: "8967185387" },
+      { name: "21. ASI Santanu Khanra (KGPT) (O+)", phone: "8637820023" },
+      { name: "22. ASI Sanjit Singh (KGPT) (A+)", phone: "7478967440" },
+      { name: "23. ASI Puspen Barman (KGPT) (O+)", phone: "9475944648" },
+      { name: "24. ASI Ramamrita Sinha Mahapatra (KGPT) ()", phone: "8001281122" },
+      { name: "1. Insp. Shri Pranab Patra (KGPL) (B+)", phone: "9147888631" },
+      { name: "2. SI Bhaskar Debnath (KGPL) (O+)", phone: "9332869109" },
+      { name: "3. SI Shafique Alam (KGPL) (B+)", phone: "9804659130" },
+      { name: "4. SI Sudip Kumar Kar (KGPL) (B+)", phone: "7031184672" },
+      { name: "5. SI Bhaktipada Dolai (KGPL) (B+)", phone: "9476165195" },
+      { name: "6. SI Sandip Chowdhury (KGPL) (AB+)", phone: "8617643400" },
+      { name: "7. SI Manas Kumar Hait (KGPL) (A+)", phone: "8017604585" },
+      { name: "8. SI Sisir Kumar Das (KGPL) (B+)", phone: "9064289112" },
+      { name: "9. SI Susanta Manna (KGPL) (A+)", phone: "9831910501" },
+      { name: "10. SI Kousik Ghosh (KGPL) (O+)", phone: "9064779815" },
+      { name: "11. PSI Susanta Singha (KGPL) (B+)", phone: "8001794031" },
+      { name: "12. ASI (UB) Krishna Prasad Dhal (KGPL) (O+)", phone: "8509090035" },
+      { name: "13. ASI (UB) Haradhan Dhibar (KGPL) (O+)", phone: "8434468236" },
+      { name: "14. ASI (UB) Shyamal Samanta (KGPL) (O+)", phone: "9733945562" },
+      { name: "15. ASI (UB) Kartick Mishra (KGPL) (A+)", phone: "8250534955" },
+      { name: "16. ASI (UB) Kachan Murmu (KGPL) (A+)", phone: "9382827907" },
+      { name: "17. ASI (UB) Atanu Roy (KGPL) (A+)", phone: "9830350630" },
+      { name: "18. ASI Subhrangshu Biswas (KGPL) (B+)", phone: "8145201192" },
+      { name: "19. LASI Anurupa Baguli (KGPL) (O+)", phone: "8145101165" },
+      { name: "1. Insp. Shri Sujoy Layek (Narayangarh PS) (AB+)", phone: "9800868924" },
+      { name: "2. SI Rabindra Nath Jana (Narayangarh PS) (O+)", phone: "9874064671" },
+      { name: "3. SI Pradip Kumar Dutta (Narayangarh PS) (B+)", phone: "9064527102" },
+      { name: "4. SI Jayanta Banerjee (Narayangarh PS) (O+)", phone: "9836484189" },
+      { name: "5. SI Shelley Adhikary (Narayangarh PS) (B+)", phone: "7908535140" },
+      { name: "6. PSI Mrinmoy Singha Mahapatra (Narayangarh PS) (AB+)", phone: "8016427137" },
+      { name: "7. ASI Pinaki Ranjan Raha (Narayangarh PS) (B-)", phone: "8617866527" },
+      { name: "8. ASI Rajendra Nath Dutta (Narayangarh PS) (O+)", phone: "8926570108" },
+      { name: "9. ASI Nayan Sinha Mahapatra (Narayangarh PS) (B+)", phone: "9475726805" },
+      { name: "10. ASI Subir Dutta (Narayangarh PS) (A+)", phone: "7872369704" },
+      { name: "11. ASI Sandip Panda (Narayangarh PS) (O+)", phone: "8617329781" },
+      { name: "12. ASI Swapan Rana (Narayangarh PS) (O+)", phone: "9775084653" },
+      { name: "13. ASI Sudhanshu Khatua (Narayangarh PS) (O+)", phone: "9564578524" },
+      { name: "14. ASI(UB) Sk. Sahajada Khalid (Narayangarh PS) (B+)", phone: "9734603876" },
     ];
 
     function render(list){
@@ -185,3 +229,6 @@
   </script>
 </body>
 </html>
+
+
+
